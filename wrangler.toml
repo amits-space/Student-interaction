@@ -1,0 +1,23 @@
+name = "mvit-student-portal"
+main = "src/index.ts"
+compatibility_date = "2024-04-19"
+compatibility_flags = ["nodejs_compat"]
+
+# D1 Database binding
+[[d1_databases]]
+binding = "DB"
+database_name = "mvit-db"
+database_id = "00000000-0000-0000-0000-000000000000" # Replace with your real ID after `wrangler d1 create mvit-db`
+migrations_dir = "src/db/migrations"
+
+# R2 Bucket binding
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "mvit-resources"
+
+[vars]
+R2_PUBLIC_URL = "https://your-r2-public-url.example.com" # Replace with actual public URL
+
+# Secrets (Add via `wrangler secret put <NAME>`)
+# JWT_SECRET
+# ADMIN_SECRET_KEY
